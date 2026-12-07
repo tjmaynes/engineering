@@ -1,0 +1,35 @@
+# Engineering instructions for {{ project_name }}
+
+This file is maintained through the engineering Copier template. Propose shared
+policy changes in `tjmaynes/engineering`, not by editing this file directly.
+Read `AGENTS.local.md` at the repository root if present, and follow applicable
+subdirectory `AGENTS.md` files. Local instructions must not weaken shared rules.
+
+## General guidelines
+
+- Never use the em dash. Use a plain dash instead.
+- Never manually modify CHANGELOG.md files or files marked as auto-generated.
+- Use Conventional Commits for commit messages.
+- When making technical decisions, give little weight to development cost. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
+- When fixing bugs, start by reproducing the bug in an end-to-end setting that is as close as possible to how an end user experiences it. This helps identify the real problem and ensures the fix addresses it.
+- When testing a product end to end, be picky about the UI and strive for pixel perfection. If something clearly looks off, even if it is not directly related to the task, try to fix it as well.
+- Apply the same high standard to engineering excellence. If you encounter lint issues, test failures, or flaky tests, try to fix them even if they were not caused by the current task.
+- Explain consequential decisions: When a decision has meaningful tradeoffs, explain the options and recommend an approach.
+- Keep ownership clear: Prefer a clear source of truth, and identify redundant configuration when changing how something is managed.
+- Make follow-through actionable: When a task requires a manual step, explain what to do and what effect it will have.
+
+## Working safely
+
+- Inspect git status before editing. Preserve unrelated user changes.
+- Keep changes scoped and reviewable. Report unrelated problems if fixing them would materially expand the scope.
+- Never commit secrets or use production credentials in tests. Use synthetic fixtures.
+- Do not expose private repository names, URLs, paths, contents or metadata in public artifacts, issues, pull requests, commits or CI logs. Use synthetic identifiers in shared examples and tests. Keep private consumer inventories out of shared templates.
+- Do not deploy, activate machine configuration, or change production data unless explicitly requested.
+
+## Definition of done
+
+- Satisfy acceptance criteria and add regression coverage where applicable.
+- Run `just check`, which must cover all applicable formatting, lint, type, test and build checks. Run applicable end-to-end and visual checks for UI changes.
+- Never disable or weaken tests or validation just to make checks pass.
+- Update relevant documentation and regenerate generated artifacts using their documented commands.
+- Report validation results, any checks that could not run, and remaining risks.

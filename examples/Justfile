@@ -1,0 +1,9 @@
+# Example only. Adapt to the project's real commands; never use no-op checks.
+# Existing Justfiles should keep their project-specific recipes.
+check: lint test build
+
+# Implement lint, test and build in the consuming repository.
+# Add typecheck, formatting verification and E2E checks where applicable.
+
+standards-update:
+    uvx --from copier==9.11.3 copier update --defaults --conflict inline
